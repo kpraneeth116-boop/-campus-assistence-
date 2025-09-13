@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malla Reddy Deemed to be University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1976d2;
+            --accent-color: #ffb300;
+            --text-color: #333;
+            --bg-color: #e3f2fd;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1024px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header {
+            background-image: linear-gradient(to top right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        .header p {
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+        .content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .section {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .accordion-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            padding: 1.25rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            background-color: #f1f8e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .accordion-button:hover {
+            background-color: #e8f5e9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        .accordion-content {
+            padding: 1.5rem;
+            background-color: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 1rem 1rem;
+            display: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out, border 0.5s ease-in-out;
+        }
+        .accordion-content.active {
+            display: block;
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+        .chevron-icon {
+            width: 28px;
+            height: 28px;
+            transition: transform 0.3s;
+        }
+        .chevron-icon.rotate {
+            transform: rotate(180deg);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        .ai-assistant-container {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        .ai-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .ai-response {
+            background-color: #ffffff;
+            border: 1px solid #bbdefb;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+            min-height: 80px;
+            white-space: pre-wrap;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .tts-button {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+        .tts-button:hover {
+            background-color: #ffca28;
+        }
+        .tts-button.loading {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .ai-send-button {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 1rem;
+            transition: background-color 0.2s;
+        }
+        .ai-send-button:hover:not(.loading) {
+            background-color: var(--secondary-color);
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 1rem; }
+            .section-title { font-size: 1.5rem; }
+            .ai-input-group { flex-direction: column; }
+            .ai-send-button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="text-4xl">Malla Reddy Deemed to be University</h1>
+            <p>Your guide to an incredible start to your academic journey!</p>
+        </div>
+        <div class="content">
+
+            <div class="ai-assistant-container">
+                <h2 class="section-title flex items-center gap-2">Ask Our AI Assistant <span class="text-4xl">✨</span></h2>
+                <p>Have a question about the university? Our AI-powered assistant is here to help.</p>
+                <div class="ai-input-group">
+                    <textarea id="ai-query" class="flex-grow p-4 border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Where is the library? What clubs are available?"></textarea>
+                    <button onclick="askAI()" id="ai-send-button" class="ai-send-button">Send</button>
+                </div>
+                <div id="ai-response" class="ai-response">
+                    <p class="text-gray-500">Your answer will appear here...</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="flex items-center justify-between">
+                    <button class="accordion-button flex-grow" onclick="toggleAccordion('about')">
+                        <span>About Our University</span>
+                        <svg class="chevron-icon" id="about-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <button onclick="speakSection('about')" id="about-tts" class="tts-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path d="M13.5 4.5a1.5 1.5 0 00-3 0v15a1.5 1.5 0 003 0v-15z" />
+                            <path d="M12 21.75c-2.485 0-4.5-2.015-4.5-4.5V6.75a4.5 4.5 0 019 0v10.5c0 2.485-2.015 4.5-4.5 4.5z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="accordion-content" id="about-content">
+                    <p>Malla Reddy Deemed to be University, formerly Malla Reddy Engineering College, was established in 2020 under the Telangana State Private Universities Act. We have a vision to create a world-class institution that promotes innovative thinking, a research culture, and ethical values to meet global challenges. We are dedicated to providing a top-tier education that prepares you for success.</p>
+                    <img 
+                        src="ai thon.jpg" 
+                        alt="A building on the Malla Reddy Deemed to be University campus" 
+                        class="w-full h-auto object-cover mt-4 rounded-xl"
+                    >
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="flex items-center justify-between">
+                    <button class="accordion-button flex-grow" onclick="toggleAccordion('academics')">
+                        <span>Academic Life</span>
+                        <svg class="chevron-icon" id="academics-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <button onclick="speakSection('academics')" id="academics-tts" class="tts-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path d="M13.5 4.5a1.5 1.5 0 00-3 0v15a1.5 1.5 0 003 0v-15z" />
+                            <path d="M12 21.75c-2.485 0-4.5-2.015-4.5-4.5V6.75a4.5 4.5 0 019 0v10.5c0 2.485-2.015 4.5-4.5 4.5z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="accordion-content" id="academics-content">
+                    <p>Our academic programs are designed to be forward-thinking and hands-on. We offer a variety of courses in:</p>
+                    <ul class="mt-2 list-disc ml-6">
+                        <li>Engineering (CSE, ECE, Mechanical, Civil)</li>
+                        <li>Computer Science and Technology (AI & ML, Data Science)</li>
+                        <li>Management and Commerce (MBA, BBA)</li>
+                        <li>Allied Healthcare Sciences</li>
+                        <li>Sciences (BCA, MCA)</li>
+                    </ul>
+                    <p class="mt-4">Our modern labs and experienced faculty are here to support your learning journey.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="flex items-center justify-between">
+                    <button class="accordion-button flex-grow" onclick="toggleAccordion('campus')">
+                        <span>Campus & Facilities</span>
+                        <svg class="chevron-icon" id="campus-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <button onclick="speakSection('campus')" id="campus-tts" class="tts-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path d="M13.5 4.5a1.5 1.5 0 00-3 0v15a1.5 1.5 0 003 0v-15z" />
+                            <path d="M12 21.75c-2.485 0-4.5-2.015-4.5-4.5V6.75a4.5 4.5 0 019 0v10.5c0 2.485-2.015 4.5-4.5 4.5z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="accordion-content" id="campus-content">
+                    <p>Our 100-acre campus is designed to provide you with everything you need to thrive. Take advantage of our:</p>
+                    <ul class="mt-2 list-disc ml-6">
+                        <li>State-of-the-art Labs and Computer Centers</li>
+                        <li>Extensive Central Library (Knowledge Resource Centre)</li>
+                        <li>Sports facilities for both indoor and outdoor activities</li>
+                        <li>Innovation and Incubation Centers</li>
+                        <li>Comfortable hostel accommodations</li>
+                    </ul>
+                    <img 
+                        src="https://placehold.co/800x600/94a3b8/ffffff?text=Campus+Facilities" 
+                        alt="A picture of the Malla Reddy University's sports facilities" 
+                        class="w-full h-auto object-cover mt-4 rounded-xl"
+                    >
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Campus Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img 
+                            src="https://placehold.co/600x400/94a3b8/ffffff?text=Campus+Photo+1" 
+                            alt="Malla Reddy University campus building at night" 
+                            class="w-full h-auto object-cover"
+                        >
+                    </div>
+                    <div class="gallery-item">
+                        <img 
+                            src="https://placehold.co/600x400/94a3b8/ffffff?text=Campus+Photo+2" 
+                            alt="Students on the Malla Reddy University campus" 
+                            class="w-full h-auto object-cover"
+                        >
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // API key for Gemini APIs. NOTE: This is for demonstration. For production, use a backend.
+        const apiKey = ""; 
+
+        // Function to toggle accordion sections
+        function toggleAccordion(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const icon = document.getElementById(sectionId + '-icon');
+            
+            const allContents = document.querySelectorAll('.accordion-content.active');
+            const allIcons = document.querySelectorAll('.chevron-icon.rotate');
+            
+            allContents.forEach(item => {
+                if (item.id !== content.id) {
+                    item.classList.remove('active');
+                    item.style.maxHeight = null;
+                }
+            });
+
+            allIcons.forEach(item => {
+                if (item.id !== icon.id) {
+                    item.classList.remove('rotate');
+                }
+            });
+
+            content.classList.toggle('active');
+            if (content.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+            icon.classList.toggle('rotate');
+        }
+
+        // Function to call Gemini for AI Assistant response
+        async function askAI() {
+            const query = document.getElementById('ai-query').value;
+            const responseDiv = document.getElementById('ai-response');
+            const sendButton = document.getElementById('ai-send-button');
+
+            if (!query.trim()) {
+                responseDiv.innerHTML = '<p class="text-red-500">Please enter a question.</p>';
+                return;
+            }
+            
+            sendButton.innerHTML = '<div class="spinner w-5 h-5"></div>';
+            sendButton.classList.add('loading');
+            responseDiv.innerHTML = '<div class="spinner mx-auto my-4 w-10 h-10"></div>';
+
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + apiKey;
+            
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: {
+                    parts: [{ text: "You are an admissions and general information assistant for Malla Reddy Deemed to be University. Provide concise, helpful, and friendly information. Your knowledge is limited to general university topics based on the provided webpage content." }]
+                }
+            };
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response. Please try again.";
+                responseDiv.innerHTML = `<p>${text}</p>`;
+
+            } catch (error) {
+                console.error("Error calling Gemini API for text generation:", error);
+                responseDiv.innerHTML = '<p class="text-red-500">Sorry, there was an error. Please try again later.</p>';
+            } finally {
+                sendButton.innerHTML = 'Send';
+                sendButton.classList.remove('loading');
+            }
+        }
+        
+        // Use Web Speech API for TTS
+        function speakSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content').innerText;
+            if (!content.trim() || !window.speechSynthesis) return;
+
+            const utterance = new SpeechSynthesisUtterance(content);
+            const voices = window.speechSynthesis.getVoices();
+            utterance.voice = voices.find(voice => voice.name.includes("Google") && voice.lang.includes("en")) || voices[0];
+            
+            const audioButton = document.getElementById(sectionId + '-tts');
+            audioButton.innerHTML = `<div class="spinner w-5 h-5"></div>`;
+            audioButton.classList.add('loading');
+
+            utterance.onend = () => {
+                audioButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M13.5 4.5a1.5 1.5 0 00-3 0v15a1.5 1.5 0 003 0v-15z" /><path d="M12 21.75c-2.485 0-4.5-2.015-4.5-4.5V6.75a4.5 4.5 0 019 0v10.5c0 2.485-2.015 4.5-4.5 4.5z" /></svg>`;
+                audioButton.classList.remove('loading');
+            };
+
+            utterance.onerror = (event) => {
+                console.error("Speech Synthesis Error:", event);
+                audioButton.innerHTML = `<p class="text-xs text-red-500">Err</p>`;
+                audioButton.classList.remove('loading');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Wait for voices to be loaded
+        window.speechSynthesis.onvoiceschanged = () => {
+            console.log("Speech synthesis voices loaded.");
+        };
+    </script>
+</body>
+</html>
